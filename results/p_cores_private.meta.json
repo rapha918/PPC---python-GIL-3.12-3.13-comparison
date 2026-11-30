@@ -1,0 +1,16 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "uname": "Windows DESKTOPRO 11 10.0.26300 AMD64 Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "interpreters": {
+    "3.13t-gil0": {
+      "path": "C:\\Users\\rafae\\AppData\\Roaming\\uv\\python\\cpython-3.13+freethreaded-windows-x86_64-none\\python.exe",
+      "version": "3.13.18 experimental free-threading build (main, Oct 26 2026, 14:12:32) [MSC v.1944 64 bit (AMD64)]"
+    },
+    "3.12": {
+      "path": "C:\\Users\\rafae\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
+      "version": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]"
+    }
+  },
+  "cpu_name": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "powercfg_active_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)"
+}
