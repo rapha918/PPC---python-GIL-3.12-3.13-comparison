@@ -1,0 +1,104 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261130232134
+Username: DESKTOPRO\rafae
+RunAs User: DESKTOPRO\rafae
+Configuration Name: 
+Machine: DESKTOPRO (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\run_final.ps1 -Tier 2
+Process ID: 11256
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Active power plan:
+Power Scheme GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c  (High performance)
+Power Scheme GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c  (High performance)All requested versions already installed
+[start] matmul_private_P  blocks=8  2026-11-30T23:21:35
+Done. Results: results\final\matmul_private_P.csv  Metadata: results\final\matmul_private_P.meta.json
+[done]  matmul_private_P  20.9 min
+[start] matmul_shared_P  blocks=8  2026-11-30T23:42:31
+
+[done]  matmul_shared_P  21.8 min
+[start] matmul_private_default  blocks=5  2026-12-01T00:04:21
+
+[done]  matmul_private_default  19.5 min
+[start] matmul_private_E  blocks=4  2026-12-01T00:23:48
+
+[done]  matmul_private_E  12.5 min
+[start] matmul_private_SMT  blocks=6  2026-12-01T00:36:19
+
+[done]  matmul_private_SMT  4 min
+[start] fib_private_P  blocks=5  2026-12-01T00:40:19
+
+[done]  fib_private_P  12.7 min
+[start] fib_shared_P  blocks=5  2026-12-01T00:53:01
+
+[done]  fib_shared_P  12.7 min
+
+Finished in 104.1 min. Grids completed:
+  fib_private_P
+  fib_shared_P
+  matmul_private_default
+  matmul_private_E
+  matmul_private_P
+  matmul_private_SMT
+  matmul_shared_P
+Next: uv run --no-project --with pandas --with matplotlib python compare.py results\final\*.csv --outdir results\final\compare
+**********************
+Windows PowerShell transcript end
+End time: 20261201010541
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261201111250
+Username: DESKTOPRO\rafae
+RunAs User: DESKTOPRO\rafae
+Configuration Name: 
+Machine: DESKTOPRO (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\run_final.ps1 -Tier 2
+Process ID: 10804
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Active power plan:
+Power Scheme GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c  (High performance)
+
+[skip] matmul_private_P (already done)
+[skip] matmul_shared_P (already done)
+[skip] matmul_private_default (already done)
+[start] matmul_private_E  blocks=4  2026-12-01T11:12:51
+
+[done]  matmul_private_E  12.6 min
+[skip] matmul_private_SMT (already done)
+[start] fib_private_P  blocks=5  2026-12-01T11:25:24
+
+[done]  fib_private_P  12.7 min
+[start] fib_shared_P  blocks=5  2026-12-01T11:38:08
+
+[done]  fib_shared_P  12.7 min
+
+Finished in 38 min. Grids completed:
+  fib_private_P
+  fib_shared_P
+  matmul_private_default
+  matmul_private_E
+  matmul_private_P
+  matmul_private_SMT
+  matmul_shared_P
+Next: uv run --no-project --with pandas --with matplotlib python compare.py results\final\*.csv --outdir results\final\compare
+**********************
+Windows PowerShell transcript end
+End time: 20261201115048
+**********************

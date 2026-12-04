@@ -86,7 +86,7 @@ def worker_lock(lo, hi, work, private, lock, counts, barrier, stamps, results, i
 
 
 # ------------------------------------------------------------------ driver
-def run_once(a, n_threads):
+def run_once(a, n_threads, cpu_capacity):
     barrier = threading.Barrier(n_threads + 1)
     stamps = [None] * n_threads
     results = [None] * n_threads
@@ -109,11 +109,16 @@ def run_once(a, n_threads):
         t.start()
     gc.collect()
     barrier.wait()
+    cpu_t0 = time.process_time()
     t0_main = time.perf_counter()
     for t in threads:
         t.join()
     t1_main = time.perf_counter()
+    cpu_t1 = time.process_time()
     elapsed = max(s[1] for s in stamps) - min(s[0] for s in stamps)
+    cpu_seconds = cpu_t1 - cpu_t0
+    cpu_utilization_pct = (cpu_seconds / (elapsed * cpu_capacity) * 100.0
+                           if elapsed > 0 and cpu_capacity > 0 else 0.0)
 
     if a.workload == "fib":
         checksum = sum(results)
@@ -125,7 +130,7 @@ def run_once(a, n_threads):
         if sum(counts.values()) != a.size:
             raise RuntimeError("lost updates: counter total does not match item count")
         checksum = sum(k * v for k, v in counts.items())
-    return elapsed, checksum, t1_main - t0_main
+    return elapsed, checksum, t1_main - t0_main, cpu_seconds, cpu_utilization_pct
 
 
 def main():
@@ -146,6 +151,7 @@ def main():
         a.size = 22 if a.workload == "fib" else 200000
 
     cpus = set_affinity(a.cpus) if a.cpus else None  # before any thread exists
+    cpu_capacity = len(cpus) if cpus else a.threads  # before any thread exists
 
     gil_enabled = getattr(sys, "_is_gil_enabled", lambda: True)()
     params = f"n={a.size},tasks={a.tasks}" if a.workload == "fib" else f"items={a.size},work={a.work}"
@@ -161,11 +167,15 @@ def main():
         "params": params,
     }
     for _ in range(a.warmup):
-        run_once(a, a.threads)
+        run_once(a, a.threads, cpu_capacity)
     for rep in range(a.reps):
-        seconds, checksum, seconds_main = run_once(a, a.threads)
+        seconds, checksum, seconds_main, cpu_seconds, cpu_utilization_pct = run_once(
+            a, a.threads, cpu_capacity)
         print(json.dumps({**meta, "rep": rep, "seconds": seconds,
-                          "seconds_main": seconds_main, "checksum": repr(checksum)}),
+                          "seconds_main": seconds_main,
+                          "cpu_seconds": cpu_seconds,
+                          "cpu_utilization_pct": cpu_utilization_pct,
+                          "checksum": repr(checksum)}),
               flush=True)
 
 

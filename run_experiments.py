@@ -45,7 +45,8 @@ INTERPS = {
 }
 
 FIELDS = ["label", "block", "threads", "size", "rep", "seconds",
-          "checksum", "gil_enabled", "py_version", "cpus", "private_data", "timing", "seconds_main", "workload", "params"]
+          "checksum", "gil_enabled", "py_version", "cpus", "private_data", "timing",
+          "seconds_main", "cpu_seconds", "cpu_utilization_pct", "workload", "params"]
 
 
 def same_checksum(a, b):

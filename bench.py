@@ -95,7 +95,7 @@ def worker(A, BT, lo, hi, out, barrier, private=False, stamps=None, idx=0):
     stamps[idx] = (t_start, time.perf_counter())
 
 
-def run_once(A, BT, n_threads, private=False):
+def run_once(A, BT, n_threads, private=False, cpu_capacity=1):
     n = len(A)
     out = [None] * n
     bounds = [n * t // n_threads for t in range(n_threads + 1)]
@@ -110,16 +110,21 @@ def run_once(A, BT, n_threads, private=False):
         t.start()
     gc.collect()
     barrier.wait()
+    cpu_t0 = time.process_time()
     t0_main = time.perf_counter()  # kept only as a diagnostic (seconds_main)
     for t in threads:
         t.join()
     t1_main = time.perf_counter()
+    cpu_t1 = time.process_time()
     # Elapsed = from the first worker's start to the last worker's end. Timing from the
     # main thread is unreliable when the main thread is slow to wake up (e.g. waiting for
     # the GIL), because workers may already have done part of the work.
     elapsed = max(s[1] for s in stamps) - min(s[0] for s in stamps)
+    cpu_seconds = cpu_t1 - cpu_t0
+    cpu_utilization_pct = (cpu_seconds / (elapsed * cpu_capacity) * 100.0
+                           if elapsed > 0 and cpu_capacity > 0 else 0.0)
     checksum = sum(sum(r) for r in out)
-    return elapsed, checksum, t1_main - t0_main
+    return elapsed, checksum, t1_main - t0_main, cpu_seconds, cpu_utilization_pct
 
 
 def main():
@@ -136,6 +141,7 @@ def main():
     args = ap.parse_args()
 
     cpus = set_affinity(args.cpus) if args.cpus else None  # before any thread exists
+    cpu_capacity = len(cpus) if cpus else args.threads
 
     A = make_matrix(args.size, args.seed)
     B = make_matrix(args.size, args.seed + 1)
@@ -153,11 +159,14 @@ def main():
     }
 
     for _ in range(args.warmup):
-        run_once(A, BT, args.threads, args.private_data)
+        run_once(A, BT, args.threads, args.private_data, cpu_capacity)
 
     for rep in range(args.reps):
-        seconds, checksum, seconds_main = run_once(A, BT, args.threads, args.private_data)
+        seconds, checksum, seconds_main, cpu_seconds, cpu_utilization_pct = run_once(
+            A, BT, args.threads, args.private_data, cpu_capacity)
         print(json.dumps({**meta, "rep": rep, "seconds": seconds, "seconds_main": seconds_main,
+                          "cpu_seconds": cpu_seconds,
+                          "cpu_utilization_pct": cpu_utilization_pct,
                           "checksum": repr(checksum)}),
               flush=True)
 

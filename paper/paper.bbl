@@ -1,0 +1,86 @@
+\begin{thebibliography}{10}
+
+\bibitem{amdahl1967}
+Gene~M. Amdahl.
+\newblock Validity of the single processor approach to achieving large scale
+  computing capabilities.
+\newblock In {\em Proc. AFIPS Spring Joint Computer Conference}, pages
+  483--485, 1967.
+
+\bibitem{choi2018}
+Jiho Choi, Thomas Shull, and Josep Torrellas.
+\newblock Biased reference counting: Minimizing atomic operations in garbage
+  collection.
+\newblock In {\em Proc. 27th Int. Conf. on Parallel Architectures and
+  Compilation Techniques (PACT)}, 2018.
+\newblock doi:10.1145/3243176.3243195.
+
+\bibitem{cliff1993}
+Norman Cliff.
+\newblock Dominance statistics: Ordinal analyses to answer ordinal questions.
+\newblock {\em Psychological Bulletin}, 114(3):494--509, 1993.
+
+\bibitem{efron1979}
+B.~Efron.
+\newblock Bootstrap methods: Another look at the jackknife.
+\newblock {\em The Annals of Statistics}, 7(1):1--26, 1979.
+
+\bibitem{georges2007}
+Andy Georges, Dries Buytaert, and Lieven Eeckhout.
+\newblock Statistically rigorous {Java} performance evaluation.
+\newblock In {\em Proc. OOPSLA}, pages 57--76, 2007.
+
+\bibitem{pep703}
+Sam Gross.
+\newblock {PEP} 703 -- making the global interpreter lock optional in
+  {CPython}.
+\newblock Python Enhancement Proposals, 2023.
+\newblock \url{https://peps.python.org/pep-0703/}.
+
+\bibitem{gustafson1988}
+John~L. Gustafson.
+\newblock Reevaluating {Amdahl's} law.
+\newblock {\em Communications of the ACM}, 31(5):532--533, 1988.
+
+\bibitem{holm1979}
+Sture Holm.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock {\em Scandinavian Journal of Statistics}, 6(2):65--70, 1979.
+
+\bibitem{kalibera2013}
+Tomas Kalibera and Richard Jones.
+\newblock Rigorous benchmarking in reasonable time.
+\newblock In {\em Proc. Int. Symposium on Memory Management (ISMM)}, pages
+  63--74, 2013.
+
+\bibitem{mann1947}
+H.~B. Mann and D.~R. Whitney.
+\newblock On a test of whether one of two random variables is stochastically
+  larger than the other.
+\newblock {\em Annals of Mathematical Statistics}, 18(1):50--60, 1947.
+
+\bibitem{mytkowicz2009}
+Todd Mytkowicz, Amer Diwan, Matthias Hauswirth, and Peter~F. Sweeney.
+\newblock Producing wrong data without doing anything obviously wrong!
+\newblock In {\em Proc. ASPLOS}, pages 265--276, 2009.
+
+\bibitem{howto313}
+{Python Software Foundation}.
+\newblock Python experimental support for free threading.
+\newblock Python 3.13 documentation, HOWTOs, 2024.
+\newblock \url{https://docs.python.org/3.13/howto/free-threading-python.html}.
+
+\bibitem{ruys2024}
+W.~Ruys et~al.
+\newblock A deep dive into task-based parallelism in {Python}.
+\newblock In {\em 2024 IEEE Int. Parallel and Distributed Processing Symposium
+  Workshops (IPDPSW)}, pages 1147--1149, 2024.
+
+\bibitem{pep779}
+Thomas Wouters, Matt Page, and Sam Gross.
+\newblock {PEP} 779 -- criteria for supported status for free-threaded
+  {Python}.
+\newblock Python Enhancement Proposals, 2025.
+\newblock \url{https://peps.python.org/pep-0779/}.
+
+\end{thebibliography}

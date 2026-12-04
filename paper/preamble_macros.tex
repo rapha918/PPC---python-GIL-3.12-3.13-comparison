@@ -1,0 +1,8 @@
+% Add \input{preamble_macros} to the preamble of the template.
+\input{numbers}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\ci}[2]{[#1, #2]}
+\newcommand{\x}{$\times$}
+\newcommand{\T}{3.13t}
+\newif\ifhasbox
+\IfFileExists{figures/fig_boxplots_matmul_private_P.png}{\hasboxtrue}{\hasboxfalse}
