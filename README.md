@@ -65,20 +65,6 @@ Generate statistical comparisons and the LaTeX table:
 uv run --no-project --with pandas --with scipy --with numpy python stats.py results\final\*.csv --outdir results\final\stats
 ```
 
-## Build the paper
-
-From the `paper` directory:
-
-```powershell
-cd paper
-python make_paper_numbers.py
-python make_paper_figures.py
-pdflatex paper.tex
-bibtex paper
-pdflatex paper.tex
-pdflatex paper.tex
-```
-
 ## Repository layout
 
 - `bench.py`: pure-Python matrix-multiplication workload.
