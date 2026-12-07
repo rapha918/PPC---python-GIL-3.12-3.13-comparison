@@ -6,15 +6,13 @@ Rafael Matias 61847
 
 Empirical comparison of CPython 3.10, 3.12, 3.13 and free-threaded CPython 3.13
 with the GIL enabled and disabled. The study measures pure-Python CPU workloads
-on an Intel Core i7-13700 under Windows 11.
+on an Intel Core i7-13700.
 
 ## Requirements
 
-- Windows 11
 - PowerShell
 - [uv](https://docs.astral.sh/uv/)
 - Python packages required for analysis: `numpy`, `pandas`, `scipy`, `matplotlib`
-- A LaTeX distribution if regenerating `paper/paper.pdf`
 
 Install the tested Python interpreters:
 

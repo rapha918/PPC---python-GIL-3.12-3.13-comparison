@@ -1,20 +1,4 @@
-# run_final.ps1 - final data collection for the PPC project (prioritized and resumable).
-#
-# Run from the project folder (where run_experiments.py is), on the desktop, plugged in:
-#   powershell -ExecutionPolicy Bypass -File .\run_final.ps1
-#   powershell -ExecutionPolicy Bypass -File .\run_final.ps1 -Scale 0.5     (about half the blocks)
-#   powershell -ExecutionPolicy Bypass -File .\run_final.ps1 -Tier 1        (only the 3 core grids, ~1h10)
-#   powershell -ExecutionPolicy Bypass -File .\run_final.ps1 -Tier 1 -Scale 1.5   (core grids, more blocks, ~1h45)
-#   -Tier 1 = core RQ1/RQ2 grids; -Tier 2 adds E-cores, SMT and fib; -Tier 3 (default) adds the lock sweep.
-#   Every grid includes 3.10 (the professor wants 3.10 treated like 3.12 and 3.13). Finished grids are skipped, so you can run -Tier 2 now and -Tier 3 later.
-#
-# - Output goes to results\final\<name>.csv (+ .meta.json). A grid that finished writes
-#   <name>.csv.done; re-running the script skips finished grids, so it is safe to stop and resume.
-# - Grids run in priority order, so if you must stop early the most important data exists.
-# - Estimated total at -Scale 1: Tier 1 ~1h10, Tier 2 ~1h50, Tier 3 ~3h25 (estimates from earlier timings, not measured).
-# - Before starting: close other programs, plug in the power cable, set sleep to "never",
-#   use the same Windows power plan as in the earlier runs, and do not use the PC while it runs.
-#   (Optional: start HWiNFO logging so the power-limit flag can be checked afterwards.)
+
 param([double]$Scale = 1.0, [int]$Tier = 3)
 
 $ErrorActionPreference = "Continue"
@@ -22,10 +6,10 @@ New-Item -ItemType Directory -Force -Path "results\final" | Out-Null
 Start-Transcript -Path "results\final\run_final_log.txt" -Append | Out-Null
 
 $ALL    = @("3.10", "3.12", "3.13", "3.13t-gil1", "3.13t-gil0")
-$SUB    = @("3.10", "3.12", "3.13t-gil1", "3.13t-gil0")   # same labels as the earlier lock runs, plus 3.10
-$PCORES = "0,2,4,6,8,10,12,14"      # one thread per physical P-core
+$SUB    = @("3.10", "3.12", "3.13t-gil1", "3.13t-gil0")  
+$PCORES = "0,2,4,6,8,10,12,14" 
 $ECORES = "16-23"
-$SMT    = "0-15"                    # all logical CPUs of the P-cores
+$SMT    = "0-15"                 
 
 Write-Host "Active power plan:"
 powercfg /getactivescheme

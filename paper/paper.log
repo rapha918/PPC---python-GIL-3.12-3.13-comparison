@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.3)  7 DEC 2026 17:52
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.3)  7 DEC 2026 19:36
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -498,8 +498,12 @@ Package hyperref Info: Link coloring OFF on input line 28.
 \@outlinefile=\write3
 \openout3 = `paper.out'.
 
- (abstract.tex) (body.tex [1{C:/Users/rafae/AppData/Local/MiKTeX/fonts/map/pdft
-ex/pdftex.map}
+ (abstract.tex)
+Underfull \hbox (badness 1024) in paragraph at lines 1--35
+\OT1/cmr/m/n/10 (+20) It was mea-sured what the free-threaded build of
+ []
+
+(body.tex [1{C:/Users/rafae/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}
 
 
 ]
@@ -523,14 +527,14 @@ File: figures/fig_boxplots_matmul_private_P.png Graphic file (type png)
 Package pdftex.def Info: figures/fig_boxplots_matmul_private_P.png  used on inp
 ut line 95.
 (pdftex.def)             Requested size: 485.74625pt x 115.36308pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
 <figures/fig_sharing.pdf, id=150, 245.718pt x 180.675pt>
 File: figures/fig_sharing.pdf Graphic file (type pdf)
 <use figures/fig_sharing.pdf>
 Package pdftex.def Info: figures/fig_sharing.pdf  used on input line 119.
 (pdftex.def)             Requested size: 192.34148pt x 141.43318pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
@@ -601,7 +605,7 @@ cal/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/rafae/Ap
 pData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti10.pfb><C:/Users
 /rafae/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
 
-Output written on paper.pdf (5 pages, 429003 bytes).
+Output written on paper.pdf (5 pages, 428974 bytes).
 PDF statistics:
  334 PDF objects out of 1000 (max. 8388607)
  44 named destinations out of 1000 (max. 500000)
