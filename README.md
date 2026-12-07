@@ -10,6 +10,7 @@ on an Intel Core i7-13700.
 
 ## Requirements
 
+- Windows 11
 - PowerShell
 - [uv](https://docs.astral.sh/uv/)
 - Python packages required for analysis: `numpy`, `pandas`, `scipy`, `matplotlib`
