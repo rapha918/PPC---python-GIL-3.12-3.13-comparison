@@ -1,7 +1,7 @@
 \documentclass[10pt,twocolumn,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[margin=1.7cm,top=1.6cm,bottom=1.7cm,columnsep=0.7cm]{geometry}
-\usepackage{amsmath,booktabs,graphicx,xcolor,microtype}
+\usepackage{amsmath,booktabs,graphicx,xcolor,microtype,array}
 \usepackage[font=small,labelfont=bf,skip=3pt]{caption}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
@@ -16,12 +16,13 @@
 
 \input{preamble_macros}
 
-\title{\vspace{-0.6cm}\textbf{What Does Removing the GIL Buy, and What Does It Cost?\\An Empirical Study of Free-Threaded CPython 3.13 against 3.10, 3.12 and 3.13}\vspace{-0.2cm}}
+\title{\vspace{-0.6cm}\textbf{What Does Removing the GIL Buy, and What Does It Cost?\\An Empirical Study of Free-Threaded CPython 3.13 against 3.10, 3.12}\vspace{-0.2cm}}
 \author{Rafael Nascimento Matias\\
 \normalsize Programação Paralela e Concorrente\\
 \normalsize Mestrado em Informática\\
 \normalsize Faculdade de Ciências, Universidade de Lisboa\\
-\normalsize fc61847@alunos.ciencias.ulisboa.pt}
+\normalsize fc61847@alunos.ciencias.ulisboa.pt \\
+\normalsize \bf https://github.com/rapha918/PPC---python-GIL-3.12-3.13-comparison}
 \date{}
 
 \begin{document}

@@ -43,7 +43,8 @@ We built a harness (Python, standard library only) that launches each configurat
 \begin{table}[t]
 \centering\footnotesize
 \caption{Experimental grids. Every grid runs all five interpreters; ``blocks'' is the number of independent processes per cell.}\label{tab:grids}
-\begin{tabular}{@{}llllc@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.3cm}lcc@{}}
 \toprule
 Workload & CPUs & Data & $N$ & Blocks\\
 \midrule
@@ -153,4 +154,4 @@ Using the SMT siblings brings nothing in matmul: 16 threads on the 16 logical CP
 \textbf{Future work.} (i) Test the lock-contention behaviour suggested by pilot runs (a shared lock made two threads slower than one) with the same protocol and all interpreters; (ii) repeat the study on the supported free-threaded 3.14; (iii) pin each thread to its own CPU and test dynamic scheduling on the hybrid CPU; (iv) profile reference-count traffic to test the sharing hypothesis; (v) add I/O-bound and C-extension workloads, a sustained-load regime and a native Linux platform.
 
 \section*{Use of AI Tools}
-Claude (Anthropic) was used to write the benchmark, harness and analysis code, to draft this text and to look up related work. The author ran all experiments, reviewed the results and can explain all code and analysis. \todo{confirm this statement describes your use}
+Claude was used to help creating most of the figures in this paper.

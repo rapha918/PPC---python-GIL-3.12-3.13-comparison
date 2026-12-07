@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.3)  4 DEC 2026 19:51
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.3)  7 DEC 2026 17:52
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -214,19 +214,29 @@ Package microtype Info: Loading configuration file microtype.cfg.
 File: microtype.cfg 2026/03/01 v3.2d microtype main configuration file (RS)
 )
 LaTeX Info: Redefining \microtypesetup on input line 3065.
-) (C:\Users\rafae\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+) (C:\Users\rafae\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen182
+\ar@mcellbox=\box56
+\extrarowheight=\dimen183
+\NC@list=\toks28
+\extratabsurround=\skip55
+\backup@length=\skip56
+\ar@cellbox=\box57
+)
+(C:\Users\rafae\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
 Package: caption 2023/08/05 v3.6o Customizing captions (AR)
 
 (C:\Users\rafae\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
-\caption@tempdima=\dimen182
-\captionmargin=\dimen183
-\caption@leftmargin=\dimen184
-\caption@rightmargin=\dimen185
-\caption@width=\dimen186
-\caption@indent=\dimen187
-\caption@parindent=\dimen188
-\caption@hangindent=\dimen189
+\caption@tempdima=\dimen184
+\captionmargin=\dimen185
+\caption@leftmargin=\dimen186
+\caption@rightmargin=\dimen187
+\caption@width=\dimen188
+\caption@indent=\dimen189
+\caption@parindent=\dimen190
+\caption@hangindent=\dimen191
 Package caption Info: Standard document class detected.
 )
 \c@caption@flags=\count305
@@ -289,7 +299,7 @@ ty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
-\@linkdim=\dimen190
+\@linkdim=\dimen192
 \Hy@linkcounter=\count308
 \Hy@pagecounter=\count309
  (C:\Users\rafae\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
@@ -314,7 +324,7 @@ Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4462.
 \c@Hy@tempcnt=\count311
 LaTeX Info: Redefining \url on input line 4801.
-\XeTeXLinkMargin=\dimen191
+\XeTeXLinkMargin=\dimen193
 
 (C:\Users\rafae\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
@@ -325,8 +335,8 @@ Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
 \Fld@menulength=\count312
-\Field@Width=\dimen192
-\Fld@charsize=\dimen193
+\Field@Width=\dimen194
+\Fld@charsize=\dimen195
 Package hyperref Info: Hyper figures OFF on input line 6078.
 Package hyperref Info: Link nesting OFF on input line 6083.
 Package hyperref Info: Hyper index ON on input line 6086.
@@ -356,19 +366,19 @@ Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 84.
 )
-\Hy@SectionHShift=\skip55
+\Hy@SectionHShift=\skip57
 )
 (C:\Users\rafae\AppData\Local\Programs\MiKTeX\tex/latex/titlesec\titlesec.sty
 Package: titlesec 2025/01/04 v2.17 Sectioning titles
-\ttl@box=\box56
-\beforetitleunit=\skip56
-\aftertitleunit=\skip57
-\ttl@plus=\dimen194
-\ttl@minus=\dimen195
-\ttl@toksa=\toks28
-\titlewidth=\dimen196
-\titlewidthlast=\dimen197
-\titlewidthfirst=\dimen198
+\ttl@box=\box58
+\beforetitleunit=\skip58
+\aftertitleunit=\skip59
+\ttl@plus=\dimen196
+\ttl@minus=\dimen197
+\ttl@toksa=\toks29
+\titlewidth=\dimen198
+\titlewidthlast=\dimen199
+\titlewidthfirst=\dimen256
 )
 (preamble_macros.tex (numbers.tex))
 (C:\Users\rafae\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
@@ -378,24 +388,24 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 ) (paper.aux)
 \openout1 = `paper.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -436,16 +446,16 @@ LaTeX Font Info:    ... okay on input line 27.
 ii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count319
-\scratchdimen=\dimen199
-\scratchbox=\box57
+\scratchdimen=\dimen257
+\scratchbox=\box59
 \nofMPsegments=\count320
 \nofMParguments=\count321
-\everyMPshowfont=\toks29
+\everyMPshowfont=\toks30
 \MPscratchCnt=\count322
-\MPscratchDim=\dimen256
+\MPscratchDim=\dimen258
 \MPnumerator=\count323
 \makeMPintoPDFobject=\count324
-\everyMPtoPDFconversion=\toks30
+\everyMPtoPDFconversion=\toks31
 )
 (C:\Users\rafae\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
 ase.sty
@@ -457,13 +467,13 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 fg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-LaTeX Info: Redefining \microtypecontext on input line 27.
-Package microtype Info: Applying patch `item' on input line 27.
-Package microtype Info: Applying patch `toc' on input line 27.
-Package microtype Info: Applying patch `eqnum' on input line 27.
-Package microtype Info: Applying patch `footnote' on input line 27.
-Package microtype Info: Applying patch `verbatim' on input line 27.
-LaTeX Info: Redefining \microtypesetup on input line 27.
+LaTeX Info: Redefining \microtypecontext on input line 28.
+Package microtype Info: Applying patch `item' on input line 28.
+Package microtype Info: Applying patch `toc' on input line 28.
+Package microtype Info: Applying patch `eqnum' on input line 28.
+Package microtype Info: Applying patch `footnote' on input line 28.
+Package microtype Info: Applying patch `verbatim' on input line 28.
+LaTeX Info: Redefining \microtypesetup on input line 28.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -482,7 +492,7 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 27.
+Package hyperref Info: Link coloring OFF on input line 28.
 
 (paper.out) (paper.out)
 \@outlinefile=\write3
@@ -495,38 +505,37 @@ ex/pdftex.map}
 ]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-
-Overfull \hbox (54.09158pt too wide) in paragraph at lines 46--58
- [][] 
- []
-
-[2] (stats_table.tex)
-<figures/fig_single.pdf, id=142, 245.718pt x 166.22101pt>
+ [2]
+(stats_table.tex)
+<figures/fig_single.pdf, id=141, 245.718pt x 166.22101pt>
 File: figures/fig_single.pdf Graphic file (type pdf)
 <use figures/fig_single.pdf>
-Package pdftex.def Info: figures/fig_single.pdf  used on input line 77.
+Package pdftex.def Info: figures/fig_single.pdf  used on input line 78.
 (pdftex.def)             Requested size: 187.53192pt x 126.86696pt.
-<figures/fig_scaling.pdf, id=144, 513.11702pt x 184.28851pt>
+<figures/fig_scaling.pdf, id=143, 513.11702pt x 184.28851pt>
 File: figures/fig_scaling.pdf Graphic file (type pdf)
 <use figures/fig_scaling.pdf>
-Package pdftex.def Info: figures/fig_scaling.pdf  used on input line 86.
+Package pdftex.def Info: figures/fig_scaling.pdf  used on input line 87.
 (pdftex.def)             Requested size: 460.70628pt x 165.47006pt.
-<figures/fig_boxplots_matmul_private_P.png, id=147, 1156.32pt x 274.626pt>
+<figures/fig_boxplots_matmul_private_P.png, id=146, 1156.32pt x 274.626pt>
 File: figures/fig_boxplots_matmul_private_P.png Graphic file (type png)
 <use figures/fig_boxplots_matmul_private_P.png>
 Package pdftex.def Info: figures/fig_boxplots_matmul_private_P.png  used on inp
-ut line 94.
+ut line 95.
 (pdftex.def)             Requested size: 485.74625pt x 115.36308pt.
-<figures/fig_sharing.pdf, id=151, 245.718pt x 180.675pt>
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+<figures/fig_sharing.pdf, id=150, 245.718pt x 180.675pt>
 File: figures/fig_sharing.pdf Graphic file (type pdf)
 <use figures/fig_sharing.pdf>
-Package pdftex.def Info: figures/fig_sharing.pdf  used on input line 118.
+Package pdftex.def Info: figures/fig_sharing.pdf  used on input line 119.
 (pdftex.def)             Requested size: 192.34148pt x 141.43318pt.
 
-Underfull \vbox (badness 1776) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [3 <./figures/fig_single.pdf>]
-Underfull \vbox (badness 3148) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [4 <./figures/fig_scaling.pdf> <./figures/fig_boxplots_matmul_private_P.png> <
 ./figures/fig_sharing.pdf>]) (paper.bbl
@@ -563,10 +572,10 @@ Package rerunfilecheck Info: File `paper.out' has not changed.
 (rerunfilecheck)             Checksum: 636AB34B53047269B59F3990312DA5C3;2227.
  ) 
 Here is how much of TeX's memory you used:
- 14355 strings out of 467871
- 228878 string characters out of 5418376
- 709815 words of memory out of 5000000
- 42876 multiletter control sequences out of 15000+600000
+ 14427 strings out of 467871
+ 229993 string characters out of 5418376
+ 711297 words of memory out of 5000000
+ 42945 multiletter control sequences out of 15000+600000
  639059 words of font info for 145 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,12n,79p,1186b,542s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -592,7 +601,7 @@ cal/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/rafae/Ap
 pData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti10.pfb><C:/Users
 /rafae/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
 
-Output written on paper.pdf (5 pages, 428692 bytes).
+Output written on paper.pdf (5 pages, 429003 bytes).
 PDF statistics:
  334 PDF objects out of 1000 (max. 8388607)
  44 named destinations out of 1000 (max. 500000)
