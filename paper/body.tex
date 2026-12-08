@@ -32,6 +32,13 @@ We built a harness (Python, standard library only) that launches each configurat
 
 \textbf{Data modes.} In the \emph{shared} mode all threads read the same matrices (created by the main thread) and call the same module-level function. In the \emph{private} mode each thread builds its own copies before the barrier, outside the timed region; for fib, each thread uses its own function object and globals dictionary with the same bytecode.
 
+\subsection{Timing boundary and correctness checks}
+The measured interval is deliberately narrower than the duration of a complete benchmark process. Matrix creation, matrix transposition, thread construction and garbage collection occur before the workers pass a barrier. Each worker records its own start and finish time; the reported parallel-region duration is the interval from the earliest worker start to the latest worker finish. This avoids making the measurement depend on when the main thread wakes up to join the workers, which can be delayed while it competes for the GIL. The main-thread join interval is retained separately as a diagnostic, but it is not the primary timing used for the results.
+
+The boundary also clarifies what the data-mode comparison measures. In private mode the copies are made before the barrier, so the reported time isolates computation with thread-local references rather than including the cost of copying. This is intentional for the question about sharing overhead, but it does not represent an end-to-end application that must create those copies for every operation. In both modes the output is checked after the timed region: the row order is deterministic for matrix multiplication, and the Fibonacci and counter workloads have deterministic totals. These checks detect incorrect output without adding checksum work to the measured interval.
+
+At the harness level, every configuration is launched in a separate interpreter process. The experiment grid is shuffled within each block, and a fixed single-thread canary is interleaved with the runs. Repeated timings within a process are therefore useful for describing its local variability, while different blocks supply the independent process-level samples used in statistical tests. The saved CSVs retain the interpreter label, thread count, block, CPU mask and data mode so that the analysis can filter and compare like-for-like cells.
+
 \subsection{Variables}
 \emph{Independent:} interpreter (five configurations); threads $N\in\{1,2,4,8\}$ pinned to one logical CPU per physical P-core; $N=16$ on all logical CPUs of the P-cores (SMT); the 8 E-cores ($N\le 8$); unpinned $N\in\{1,2,4,8,16,24\}$; data mode (shared or private); workload. \emph{Dependent:} wall-clock time of the parallel region, process CPU time and utilization during that region, speedup $S=T(1)/T(N)$ and time ratios between configurations. Process utilization is process CPU time divided by worker-span wall time and available CPU capacity in the affinity mask. \emph{Held constant:} problem size (strong scaling), random seeds and inputs, run order randomization within each block, a 5\,s cooldown after every run, and the machine state (see below).
 
@@ -81,6 +88,23 @@ Table~\ref{tab:main} and Fig.~\ref{fig:single} give the single-thread results fo
 
 On fib the cost is smaller (Section~\ref{sec:fib}), so the overhead depends on the workload: it ranges from \FibPenThirteen\x{} (fib, against 3.13) to \MatPenTwelve\x{} (matmul, against 3.12). H2 (5--10\%) is not supported.
 
+The ratios in Table~\ref{tab:matched} answer a different question from speedup: they compare free-threaded 3.13 directly with each standard interpreter at the \emph{same} thread count. At one thread each ratio is above one, reflecting the single-thread cost. At two threads each ratio is already below one, so on this matrix workload the throughput gain has overtaken that cost. This crossover is specific to the tested P-core affinity and problem size; it should not be read as a universal minimum thread count for Python programs.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Elapsed-time ratio of 3.13t (GIL off) to each standard interpreter at the same thread count; matmul, private data, P-cores. Values below one favour 3.13t.}
+\label{tab:matched}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Reference & $N=1$ & $N=2$ & $N=8$\\
+\midrule
+3.10 & \MatPenTen{} & \MatAtTwoVsTen{} & \MatAtEightVsTen{}\\
+3.12 & \MatPenTwelve{} & \MatAtTwoVsTwelve{} & \MatAtEightVsTwelve{}\\
+3.13 & \MatPenThirteen{} & \MatAtTwoVsThirteen{} & \MatAtEightVsThirteen{}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{RQ1: scaling}
 \begin{figure*}[t]
 \centering
@@ -126,6 +150,15 @@ Fib is call-heavy with tiny short-lived objects (\NprocFib{} processes per cell)
 \subsection{Hybrid CPU}
 Using the SMT siblings brings nothing in matmul: 16 threads on the 16 logical CPUs of the P-cores take \SmtMedT\,s, against \PEightMedT\,s for 8 threads on 8 cores. On the E-cores, which are \EOverPMin--\EOverPMax\x{} slower per thread, the speedups are \EcoreSpdTwo{} \ci{\EcoreSpdTwoLo}{\EcoreSpdTwoHi}, \EcoreSpdFour{} \ci{\EcoreSpdFourLo}{\EcoreSpdFourHi} and \EcoreSpdEight{} \ci{\EcoreSpdEightLo}{\EcoreSpdEightHi} at 2, 4 and 8 threads (4 processes per cell, wide interval at $N=8$), and the penalty of 3.13t against 3.10, 3.12 and 3.13 is \EcorePenTen, \EcorePenTwelve{} and \EcorePenThirteen\x{} (against \MatPenTen, \MatPenTwelve{} and \MatPenThirteen\x{} on the P-cores). Without pinning, the speedup is \DefSpdEight{} at 8 threads, \DefSpdSixteen{} \ci{\DefSpdCiSixteenLo}{\DefSpdCiSixteenHi} at 16 and \DefSpdTwentyFour{} \ci{\DefSpdCiTwentyFourLo}{\DefSpdCiTwentyFourHi} at 24 (Fig.~\ref{fig:scaling}b); the gain beyond 8 threads comes from the E-cores, and 16 unpinned threads take \DefMedSixteen\,s against \SmtMedT\,s for 16 threads on the P-core siblings.
 
+These placement results show why a single “core count” is not enough to describe this machine. The 16-thread SMT configuration exposes two hardware threads on each P-core, but does not reduce elapsed time relative to eight workers on eight P-cores. Adding E-cores has a different effect: although an individual E-core is slower, more independent physical cores increase aggregate throughput. The unpinned runs reach higher speedups at 16 and 24 threads, but their efficiency falls to about 0.59 and 0.44 respectively, compared with about 0.90 at eight P-core threads. Thus the additional workers continue to reduce total time, while each added thread contributes progressively less. Since the workers are statically assigned equal-sized chunks and are not individually pinned, these data do not establish an optimal scheduler or a per-core scaling law.
+
+The pinned and unpinned experiments answer complementary questions. Pinning to one logical CPU per P-core makes the interpreter comparison less sensitive to accidental migration onto an E-core. The unpinned grid instead represents a less constrained execution policy and tests whether Windows can use the whole heterogeneous processor effectively. Its results should not be substituted for the controlled P-core comparison: the CPU masks, available capacity and likely core mix all differ.
+
+\subsection{Contrasting the two workloads}
+The Fibonacci experiment is useful because it changes the program structure without changing the interpreter matrix or the CPU mask. It consists of many independent recursive calls rather than repeated matrix-element operations, and each task creates many short-lived Python objects. With the GIL disabled, the measured speedup reaches 4.75 at eight threads, with a 95\% interval of [4.05, 5.01]. This is evidence that free threading also helps a call-heavy workload, but its scaling is below the matrix benchmark's 7.23 at the same thread count. The Fibonacci result is also less precise: it has five independent processes per cell, and the multiple-comparison family is too large for any test in that grid to pass Holm correction. The interval and effect direction are therefore more informative than a claim of statistical significance.
+
+The shared/private Fibonacci comparison should not be interpreted as the same intervention as the matrix comparison. For Fibonacci, “private” means constructing a separate function object and globals dictionary with the same code; it does not duplicate a large set of numerical inputs. The measured lack of a sharing penalty is consistent with the interpreter's treatment of module-level functions, but the experiment does not directly observe reference-count operations. Conversely, matrix workers read ordinary shared lists and floats, so the private-copy condition changes which thread owns the objects it repeatedly accesses. The two workloads therefore probe distinct sharing patterns rather than two replications of one benchmark.
+
 \section{Analysis and Discussion}\label{sec:discussion}
 \textbf{Where the single-thread cost comes from.} The measured overhead (+35\% to +71\% in matmul, +28\% to +51\% in fib) is of the order of the 40\% that the 3.13 documentation reports \cite{howto313} and well above the 10--15\% targeted for 3.14 \cite{pep779}. The documentation attributes most of it to the specializing adaptive interpreter being disabled in the free-threaded build. Our data are consistent with this but do not test it: 3.10 has no specializing interpreter either, and the gap between 3.13t and 3.10 is much smaller (\MatPenTen\x{} in matmul, and 3.13t is even faster than 3.10 on fib), while 3.12 is 21\% (matmul) and 37\% (fib) faster than 3.10.
 
@@ -136,6 +169,12 @@ Using the SMT siblings brings nothing in matmul: 16 threads on the 16 logical CP
 \textbf{Why sharing costs.} The cost has two parts: about \ShareGOne\x{} that does not depend on $N$ or on the GIL setting, and an extra factor that appears only when threads run in parallel (up to \ShareTEight/\ShareGOne\ $\approx$ 1.6\x{} at 8 threads). This pattern is what one expects if non-owner threads pay for atomic reference counting on shared objects \cite{pep703,choi2018,howto313}, with contention growing with the number of threads. It was not profiled the interpreter, so this remains a hypothesis. The absence of a cost for the shared function in fib agrees with the documentation, which says that module-level functions become immortal \cite{howto313}; the matrices and floats are ordinary heap objects and are not.
 
 \textbf{Practical consequence.} In the free-threaded build, partitioning data per thread is not an optional tuning step: with shared inputs the speedup at 8 threads falls from \MatSpdPrivEight\x{} to \MatSpdSharedEight\x.
+
+\textbf{How to apply the result.} The comparison suggests evaluating both interpreter choice and data ownership when considering free-threaded Python. For a CPU-bound task that can be divided into independent work with thread-local inputs or state, the tested build can turn multiple cores into useful throughput. For a workload dominated by one thread, the same build carries a substantial penalty relative to the standard releases. For a workload that repeatedly reads shared objects, measuring with representative ownership and access patterns is essential: a benchmark that only gives each worker private data would overstate the result for that case. These are decision criteria, not a recommendation to replace multiprocessing or native code in every application; neither alternative was directly benchmarked here.
+
+\textbf{What the controls isolate.} Comparing 3.13t with its GIL enabled and disabled holds the interpreter binary constant and changes the runtime GIL setting. Its near-flat scaling with the GIL on and strong scaling with it off supports attributing the parallelism observed in these tests to the GIL setting rather than simply to a newer version label. This control does not isolate every implementation difference between standard and free-threaded builds, nor does it explain the single-thread penalty. Similarly, shared-versus-private data measures the combined effect of object ownership, access and locality; without profiling, it cannot identify atomic reference counting as the sole cause.
+
+\textbf{Not a lock benchmark.} A lock-based workload exists in the benchmark code and exploratory CSV files, but it was not part of the final paper's experimental grid. The conclusions here therefore concern CPU-bound matrix and function-call workloads and the cost of sharing their data. They do not quantify lock acquisition overhead, lock contention, or the performance of synchronization-heavy applications. A complete lock sweep with the same process-level statistical protocol is a separate experiment, not evidence that can be inferred from these results.
 
 \section{Threats to Validity}\label{sec:threats}
 \begin{itemize}\setlength\itemsep{0pt}
@@ -148,7 +187,7 @@ Using the SMT siblings brings nothing in matmul: 16 threads on the 16 logical CP
 \item \textbf{Build provenance.} The interpreters differ in patch level and come from the same distributor; compiler flags were not controlled.
 \end{itemize}
 
-\section{Conclusions and Future Work}\label{sec:conclusion}
+\section{Forthcoming Work and Conclusions}\label{sec:conclusion}
 \textbf{RQ1.} Yes, with private data: 3.13t (GIL off) reaches \MatSpdPrivEight\x{} \ci{\MatSpdPrivEightLo}{\MatSpdPrivEightHi} with 8 threads on the P-cores (efficiency 0.90, near-linear up to 4 threads), while 3.10, 3.12, 3.13 and 3.13t with the GIL on stay at 1.0\x. H1 holds only for private data; with shared matrices the speedup is \MatSpdSharedEight\x. \textbf{RQ2.} The single-thread cost is large: \MatPenTen\x{} against 3.10, \MatPenTwelve\x{} against 3.12 and \MatPenThirteen\x{} against 3.13 in matmul, and \FibPenTen\x, \FibPenTwelve\x{} and \FibPenThirteen\x{} in fib; H2 (5--10\%) is rejected. \textbf{RQ3.} Sharing data costs \ShareTOne\x{} with one thread and \ShareTEight\x{} with eight in the free-threaded build, and nothing in 3.12 and 3.13; sharing a module-level function costs nothing.
 
 \textbf{Future work.} (i) Test the lock-contention behaviour suggested by pilot runs (a shared lock made two threads slower than one) with the same protocol and all interpreters; (ii) repeat the study on the supported free-threaded 3.14; (iii) pin each thread to its own CPU and test dynamic scheduling on the hybrid CPU; (iv) profile reference-count traffic to test the sharing hypothesis; (v) add I/O-bound and C-extension workloads, a sustained-load regime and a native Linux platform.
