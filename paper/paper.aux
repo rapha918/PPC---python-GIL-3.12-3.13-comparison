@@ -42,12 +42,10 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.1}RQ2: single-thread cost}{3}{subsection.5.1}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces matmul, P-cores, private data (8 processes per cell): single-thread time ratios of 3.13t (GIL off) and its speedup with 8 threads.}}{3}{table.caption.2}\protected@file@percent }
 \newlabel{tab:main}{{2}{3}{matmul, P-cores, private data (8 processes per cell): single-thread time ratios of 3.13t (GIL off) and its speedup with 8 threads}{table.caption.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Single-thread time (median, 1 thread, P-cores). 3.13t ``on''/``off'' is the GIL setting.}}{3}{figure.caption.3}\protected@file@percent }
-\newlabel{fig:single}{{1}{3}{Single-thread time (median, 1 thread, P-cores). 3.13t ``on''/``off'' is the GIL setting}{figure.caption.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Single-thread time (median, 1 thread, P-cores). 3.13t ``on''/``off'' is the GIL setting. matmul uses private data; fib is the plain program (all threads call the same function).}}{3}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:single}{{1}{3}{Single-thread time (median, 1 thread, P-cores). 3.13t ``on''/``off'' is the GIL setting. matmul uses private data; fib is the plain program (all threads call the same function)}{figure.caption.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.2}RQ1: scaling}{3}{subsection.5.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.3}RQ3: sharing data}{3}{subsection.5.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Second workload: fib}{3}{subsection.5.4}\protected@file@percent }
-\newlabel{sec:fib}{{5.4}{3}{Second workload: fib}{subsection.5.4}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Speedup relative to each configuration's own single-thread time (medians). (a) All interpreters on the P-cores with private data; the four GIL-bound lines overlap at 1.0. (b) 3.13t with the GIL off: private and shared data on the P-cores, E-cores, and unpinned threads up to 24.}}{4}{figure.caption.5}\protected@file@percent }
 \newlabel{fig:scaling}{{2}{4}{Speedup relative to each configuration's own single-thread time (medians). (a) All interpreters on the P-cores with private data; the four GIL-bound lines overlap at 1.0. (b) 3.13t with the GIL off: private and shared data on the P-cores, E-cores, and unpinned threads up to 24}{figure.caption.5}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Wall-clock time of all repetitions (log scale) for matmul on the P-cores with private data, one panel per interpreter. Each box pools the 3 repetitions of every process (boxes: quartiles; points: outliers); the tests use one median per process. ``gil0'' and ``gil1'' are 3.13t with the GIL off and on.}}{4}{figure.caption.6}\protected@file@percent }
@@ -56,15 +54,17 @@
 \newlabel{tab:matched}{{3}{4}{Elapsed-time ratio of 3.13t (GIL off) to each standard interpreter at the same thread count; matmul, private data, P-cores. Values below one favour 3.13t}{table.caption.4}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces matmul, P-cores: time with shared data over time with private data, ratio and 95\% CI (8 processes per cell).}}{4}{table.caption.7}\protected@file@percent }
 \newlabel{tab:share}{{4}{4}{matmul, P-cores: time with shared data over time with private data, ratio and 95\% CI (8 processes per cell)}{table.caption.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Second workload: fib}{4}{subsection.5.4}\protected@file@percent }
+\newlabel{sec:fib}{{5.4}{4}{Second workload: fib}{subsection.5.4}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Time with shared over time with private data (matmul, P-cores); bands are 95\% bootstrap intervals.}}{4}{figure.caption.8}\protected@file@percent }
 \newlabel{fig:sharing}{{4}{4}{Time with shared over time with private data (matmul, P-cores); bands are 95\% bootstrap intervals}{figure.caption.8}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Hybrid CPU}{4}{subsection.5.5}\protected@file@percent }
 \citation{howto313}
 \citation{pep779}
 \citation{pep703}
 \citation{choi2018}
 \citation{howto313}
 \citation{howto313}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Hybrid CPU}{5}{subsection.5.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.6}Contrasting the two workloads}{5}{subsection.5.6}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {6}Analysis and Discussion}{5}{section.6}\protected@file@percent }
 \newlabel{sec:discussion}{{6}{5}{Analysis and Discussion}{section.6}{}}
@@ -78,13 +78,13 @@
 \bibcite{georges2007}{5}
 \bibcite{pep703}{6}
 \bibcite{gustafson1988}{7}
-\bibcite{holm1979}{8}
-\bibcite{kalibera2013}{9}
-\bibcite{mann1947}{10}
 \@writefile{toc}{\contentsline {section}{\numberline {7}Threats to Validity}{6}{section.7}\protected@file@percent }
 \newlabel{sec:threats}{{7}{6}{Threats to Validity}{section.7}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {8}Forthcoming Work and Conclusions}{6}{section.8}\protected@file@percent }
 \newlabel{sec:conclusion}{{8}{6}{Forthcoming Work and Conclusions}{section.8}{}}
+\bibcite{holm1979}{8}
+\bibcite{kalibera2013}{9}
+\bibcite{mann1947}{10}
 \bibcite{mytkowicz2009}{11}
 \bibcite{howto313}{12}
 \bibcite{ruys2024}{13}

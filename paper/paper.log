@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.3)  7 DEC 2026 19:53
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.3)  8 DEC 2026 13:07
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -498,12 +498,8 @@ Package hyperref Info: Link coloring OFF on input line 28.
 \@outlinefile=\write3
 \openout3 = `paper.out'.
 
- (abstract.tex)
-Underfull \hbox (badness 1024) in paragraph at lines 1--35
-\OT1/cmr/m/n/10 (+20) It was mea-sured what the free-threaded build of
- []
-
-(body.tex [1{C:/Users/rafae/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}
+ (abstract.tex) (body.tex [1{C:/Users/rafae/AppData/Local/MiKTeX/fonts/map/pdft
+ex/pdftex.map}
 
 
 ]
@@ -514,38 +510,30 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [2]
 (stats_table.tex)
-<figures/fig_single.pdf, id=131, 245.718pt x 166.22101pt>
-File: figures/fig_single.pdf Graphic file (type pdf)
-<use figures/fig_single.pdf>
-Package pdftex.def Info: figures/fig_single.pdf  used on input line 85.
-(pdftex.def)             Requested size: 187.53192pt x 126.86696pt.
-
-
-LaTeX Warning: Reference `tab:matched' on page 3 undefined on input line 91.
-
-
 Underfull \vbox (badness 4634) has occurred while \output is active []
 
-<figures/fig_scaling.pdf, id=133, 513.11702pt x 184.28851pt>
+<figures/fig_single.pdf, id=142, 245.718pt x 166.22101pt>
+File: figures/fig_single.pdf Graphic file (type pdf)
+<use figures/fig_single.pdf>
+Package pdftex.def Info: figures/fig_single.pdf  used on input line 87.
+(pdftex.def)             Requested size: 187.53192pt x 126.86696pt.
+<figures/fig_scaling.pdf, id=145, 513.11702pt x 184.28851pt>
 File: figures/fig_scaling.pdf Graphic file (type pdf)
 <use figures/fig_scaling.pdf>
-Package pdftex.def Info: figures/fig_scaling.pdf  used on input line 111.
+Package pdftex.def Info: figures/fig_scaling.pdf  used on input line 113.
 (pdftex.def)             Requested size: 460.70628pt x 165.47006pt.
-<figures/fig_boxplots_matmul_private_P.png, id=136, 1156.32pt x 274.626pt>
+<figures/fig_boxplots_matmul_private_P.png, id=148, 1156.32pt x 274.626pt>
 File: figures/fig_boxplots_matmul_private_P.png Graphic file (type png)
 <use figures/fig_boxplots_matmul_private_P.png>
 Package pdftex.def Info: figures/fig_boxplots_matmul_private_P.png  used on inp
-ut line 119.
+ut line 121.
 (pdftex.def)             Requested size: 485.74625pt x 115.36308pt.
-<figures/fig_sharing.pdf, id=140, 245.718pt x 180.675pt>
+<figures/fig_sharing.pdf, id=152, 245.718pt x 180.675pt>
 File: figures/fig_sharing.pdf Graphic file (type pdf)
 <use figures/fig_sharing.pdf>
-Package pdftex.def Info: figures/fig_sharing.pdf  used on input line 143.
+Package pdftex.def Info: figures/fig_sharing.pdf  used on input line 145.
 (pdftex.def)             Requested size: 192.34148pt x 141.43318pt.
  [3 <./figures/fig_single.pdf>]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [4 <./figures/fig_scaling.pdf> <./figures/fig_boxplots_matmul_private_P.png> <
@@ -588,66 +576,42 @@ Underfull \hbox (badness 10000) in paragraph at lines 63--66
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
-
-Package rerunfilecheck Warning: File `paper.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `paper.out':
-(rerunfilecheck)             Before: 636AB34B53047269B59F3990312DA5C3;2227
-(rerunfilecheck)             After:  44D98468FB023CCF81D13F096231C55C;2724.
+Package rerunfilecheck Info: File `paper.out' has not changed.
+(rerunfilecheck)             Checksum: 44D98468FB023CCF81D13F096231C55C;2724.
  ) 
 Here is how much of TeX's memory you used:
- 14438 strings out of 467871
- 230124 string characters out of 5418376
- 716297 words of memory out of 5000000
- 42946 multiletter control sequences out of 15000+600000
- 639119 words of font info for 146 fonts, out of 8000000 for 9000
+ 14439 strings out of 467871
+ 230121 string characters out of 5418376
+ 715584 words of memory out of 5000000
+ 42948 multiletter control sequences out of 15000+600000
+ 639170 words of font info for 147 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,12n,79p,1186b,568s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,12n,79p,1572b,568s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <C:\Users\rafae\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm
+1000.pk><C:/Users/rafae/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfon
+ts/cm/cmbx10.pfb><C:/Users/rafae/AppData/Local/Programs/MiKTeX/fonts/type1/publ
+ic/amsfonts/cm/cmbx12.pfb><C:/Users/rafae/AppData/Local/Programs/MiKTeX/fonts/t
+ype1/public/amsfonts/cm/cmbx9.pfb><C:/Users/rafae/AppData/Local/Programs/MiKTeX
+/fonts/type1/public/amsfonts/cm/cmbxti10.pfb><C:/Users/rafae/AppData/Local/Prog
+rams/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/rafae/AppData/L
+ocal/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/rafae/
+AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/User
+s/rafae/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb>
+<C:/Users/rafae/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cm
+r10.pfb><C:/Users/rafae/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfon
+ts/cm/cmr12.pfb><C:/Users/rafae/AppData/Local/Programs/MiKTeX/fonts/type1/publi
+c/amsfonts/cm/cmr6.pfb><C:/Users/rafae/AppData/Local/Programs/MiKTeX/fonts/type
+1/public/amsfonts/cm/cmr7.pfb><C:/Users/rafae/AppData/Local/Programs/MiKTeX/fon
+ts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/rafae/AppData/Local/Programs/MiK
+TeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/rafae/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/rafae/AppData/Lo
+cal/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/rafae/Ap
+pData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti10.pfb><C:/Users
+/rafae/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
 
-pdfTeX warning (dest): name{figure.caption.7} has been referenced but does not 
-exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{table.caption.6} has been referenced but does not e
-xist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{figure.caption.4} has been referenced but does not 
-exist, replaced by a fixed one
-
- <C:\Users\rafae\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm10
-00.pk><C:/Users/rafae/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts
-/cm/cmbx10.pfb><C:/Users/rafae/AppData/Local/Programs/MiKTeX/fonts/type1/public
-/amsfonts/cm/cmbx12.pfb><C:/Users/rafae/AppData/Local/Programs/MiKTeX/fonts/typ
-e1/public/amsfonts/cm/cmbx9.pfb><C:/Users/rafae/AppData/Local/Programs/MiKTeX/f
-onts/type1/public/amsfonts/cm/cmbxti10.pfb><C:/Users/rafae/AppData/Local/Progra
-ms/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/rafae/AppData/Loc
-al/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/rafae/Ap
-pData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/
-rafae/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C
-:/Users/rafae/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr1
-0.pfb><C:/Users/rafae/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts
-/cm/cmr12.pfb><C:/Users/rafae/AppData/Local/Programs/MiKTeX/fonts/type1/public/
-amsfonts/cm/cmr6.pfb><C:/Users/rafae/AppData/Local/Programs/MiKTeX/fonts/type1/
-public/amsfonts/cm/cmr7.pfb><C:/Users/rafae/AppData/Local/Programs/MiKTeX/fonts
-/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/rafae/AppData/Local/Programs/MiKTe
-X/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/rafae/AppData/Local/Program
-s/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/rafae/AppData/Loca
-l/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/rafae/AppD
-ata/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti10.pfb><C:/Users/r
-afae/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on paper.pdf (7 pages, 440566 bytes).
+Output written on paper.pdf (7 pages, 442598 bytes).
 PDF statistics:
- 351 PDF objects out of 1000 (max. 8388607)
- 52 named destinations out of 1000 (max. 500000)
- 29341 words of extra memory for PDF output out of 29859 (max. 10000000)
+ 356 PDF objects out of 1000 (max. 8388607)
+ 49 named destinations out of 1000 (max. 500000)
+ 29357 words of extra memory for PDF output out of 29859 (max. 10000000)
 
